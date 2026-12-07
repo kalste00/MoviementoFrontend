@@ -1,6 +1,7 @@
 import '../App.css';
 import FirstWelcome from './FrontPage';
 import MoviePage from './MoviesPage';
+import LoginPage from './LoginPage';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import { useMovies } from '../Hooks/useMovies';
 import {MovieDetails} from './MovieDetails';
@@ -25,10 +26,15 @@ function App() {
           FrontPage
         </Link>
         <Link to="/movies">Movies</Link>
+        <Link style={{ marginLeft: '10px' }} to="/login">
+          Login
+        </Link>
       </nav>
 
       <Routes>
+        
         <Route path="/" element={<FirstWelcome />} />
+        <Route path="/login" element={<LoginPage />} />
 
         <Route
           path="/movies"

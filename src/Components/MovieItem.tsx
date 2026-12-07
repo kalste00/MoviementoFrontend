@@ -2,7 +2,7 @@ import type {MovieItemProps} from "../Types/MovieItemProps";
 import {useState} from "react";
 
 function MovieItem(props: MovieItemProps) {
-  const [reviewInput, setReviewInput] = useState(props.movie.review ?? "");
+  const [reviewInput, setReviewInput] = useState("");
   const [isBlank, setIsBlank] = useState(false);
 
   return (
