@@ -4,6 +4,7 @@ import MoviePage from './MoviesPage';
 import LoginPage from './LoginPage';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import { useMovies } from '../Hooks/useMovies';
+import { useUser } from '../Hooks/useUser';
 import {MovieDetails} from './MovieDetails';
 
 function App() {
@@ -19,6 +20,8 @@ function App() {
     addReview,
   } = useMovies();
 
+  const { user } = useUser();
+  
   return (
     <BrowserRouter>
       <nav style={{ marginBottom: '20px' }}>
@@ -43,6 +46,7 @@ function App() {
               inputValue={inputValue}
               setInputValue={setInputValue}
               movies={movies}
+              user={user}
               addToList={addToList}
               removeMovie={removeMovie}
               toggleWatched={toggleWatched}
@@ -56,6 +60,7 @@ function App() {
               inputValue={inputValue}
               setInputValue={setInputValue}
               movies={movies}
+              user={user}
               addToList={addToList}
               removeMovie={removeMovie}
               toggleWatched={toggleWatched}

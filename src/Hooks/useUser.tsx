@@ -1,16 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import type { User } from '../Types/User';
 
 export const useUser = () => {
     const [user, setUser] = useState<User | null>(null);
-    const [inputValue, setInputValue] = useState('');
-
-    useEffect(() => {
-        const storedUser = localStorage.getItem('user');
-        if (storedUser) {
-            setUser(JSON.parse(storedUser));
-        }
-    }, []);
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
 
     const registerUser = (name: string, email: string, password: string) => {
         const newUser: User = {
@@ -20,15 +13,15 @@ export const useUser = () => {
             password,
         };
         setUser(newUser);
-        localStorage.setItem('user', JSON.stringify(newUser));
     };
 
-    const login = (name: string, email: string, password: string) => {
-        const existingUser = localStorage.getItem('user');
-        if (existingUser) {
-            setUser(JSON.parse(existingUser));
+    const login = (email: string, password: string) => {
+        if(user && user.email === email && user.password === password) {
+            setIsLoggedIn(true);
+        } else {
+            setIsLoggedIn(false);
         }
     };
 
-    return { user, registerUser, login };
+    return { user, registerUser, login, isLoggedIn, setIsLoggedIn };
 };
