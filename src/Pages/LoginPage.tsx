@@ -6,9 +6,9 @@ import {useState} from "react";
 function Login() {
     return(
         <div>
-            <h2>Login</h2>
-            <h2>Register</h2> 
-            <p>forgot password?</p>
+            <link to="/Login">Login</link>
+            <link to="/Register">Register</link>
+            <link to="/ForgotPassword">Forgot password?</link>
         </div>
     )
 } export default Login;
